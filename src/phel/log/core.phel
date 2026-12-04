@@ -48,7 +48,7 @@
 (defn- throwable?
   "True iff `x` is a PHP \\Throwable instance."
   [x]
-  (and (not (nil? x)) (php/is_a x \Throwable)))
+  (instance? \Throwable x))
 
 (defn- normalise-data
   "Accept a Throwable or a map for the per-call `data` slot. A bare
