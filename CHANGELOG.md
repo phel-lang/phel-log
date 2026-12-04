@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Breaking**: require PHP 8.6 and phel-lang ^1.0.
 
+### Fixed
+
+- No `is_a()` deprecation notice on PHP 8.6: Throwable and Countable checks use `instance?`.
+
 ## [0.2.0] - 2026-10-04
 
 ### Changed

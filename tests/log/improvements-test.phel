@@ -89,7 +89,7 @@
                             (throw (new \RuntimeException "x")))))
     (let [ev (first (deref events))]
       (is (= :error (get ev :level)))
-      (is (php/is_a (get (get ev :data) :error) \Throwable))
+      (is (instance? \Throwable (get (get ev :data) :error)))
       (is (php/>= (get (get ev :data) :elapsed-ms) 0)))))
 
 ;; ---------------------------------------------------------------------------
@@ -101,7 +101,7 @@
         err    (new \RuntimeException "kaboom")]
     (log/error "failed" err)
     (let [ev (first (deref events))]
-      (is (php/is_a (get ev :error) \Throwable))
+      (is (instance? \Throwable (get ev :error)))
       (is (= "kaboom" (.getMessage (get ev :error)))))))
 
 (deftest test-info-macro-accepts-bare-throwable

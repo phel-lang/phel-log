@@ -28,7 +28,7 @@
   [data]
   (or (nil? data)
       (and (or (php/is_array data)
-               (php/is_a data \Countable))
+               (instance? \Countable data))
            (php/== 0 (php/count data)))))
 
 ;; ---------------------------------------------------------------------------
@@ -61,7 +61,7 @@
    file, line, trace (one string), and a bounded :previous chain.
    Returns the input unchanged if it isn't a Throwable."
   [t]
-  (if (php/is_a t \Throwable)
+  (if (instance? \Throwable t)
     {:class    (php/get_class t)
      :message  (.getMessage t)
      :code     (.getCode t)
@@ -91,9 +91,9 @@
         head                                          (str (iso-time time-ms) " [" (pad-level level) "] " ns " - " message)
         body                                          (if (data-empty? data) "" (str " " (print-str data)))
         tail                                          (cond
-                                                        (nil? error)                ""
-                                                        (php/is_a error \Throwable) (short-throwable-tag error)
-                                                        :else                       (str " | " error))]
+                                                        (nil? error)                 ""
+                                                        (instance? \Throwable error) (short-throwable-tag error)
+                                                        :else                        (str " | " error))]
     (str head body tail)))
 
 (defn format-json
@@ -109,7 +109,7 @@
                                                        :message message
                                                        :data    data
                                                        :error   (when error
-                                                                  (if (php/is_a error \Throwable)
+                                                                  (if (instance? \Throwable error)
                                                                     (serialize-throwable error)
                                                                     (str error)))}]
     (json/encode payload)))
