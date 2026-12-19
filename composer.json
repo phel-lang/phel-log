@@ -22,8 +22,8 @@
     "type": "library",
     "prefer-stable": true,
     "require": {
-        "php": ">=8.5",
-        "phel-lang/phel-lang": "^1.0.0-rc3",
+        "php": ">=8.6",
+        "phel-lang/phel-lang": "^1.0",
         "psr/log": "^3.0"
     },
     "require-dev": {
