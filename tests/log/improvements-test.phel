@@ -62,10 +62,6 @@
 (deftest test-per-call-data-wins-over-context
   (let [events (with-mem {})]
     (log/with-context {:k :from-ctx}
-                      (log/info "x" {:k :from-call})))
-  ;; events captured in previous binding scope's atom — re-bind cleanly:
-  (let [events (with-mem {})]
-    (log/with-context {:k :from-ctx}
                       (log/info "x" {:k :from-call}))
     (is (= :from-call (get (get (first (deref events)) :data) :k)))))
 

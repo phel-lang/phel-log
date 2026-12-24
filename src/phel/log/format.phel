@@ -124,8 +124,8 @@
   [f]
   (cond
     (keyword? f) (or (get builtin-formatters f)
-                      (throw (new \InvalidArgumentException
-                                  (str "Unknown formatter: " f))))
+                     (throw (new \InvalidArgumentException
+                                 (str "Unknown formatter: " f))))
     (fn? f)      f
     :else        (throw (new \InvalidArgumentException
-                              "Formatter must be a keyword or function"))))
+                             "Formatter must be a keyword or function"))))
