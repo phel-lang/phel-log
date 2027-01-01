@@ -52,6 +52,12 @@
     (log/write-event! app (event :info "x" {}))
     (is (= "phel" (.-channel (php/aget (.getRecords h) 0))))))
 
+(deftest test-nil-channel-is-the-default
+  (let [h   (fresh-handler)
+        app (log/monolog-appender {:handler h :channel nil})]
+    (log/write-event! app (event :info "x" {}))
+    (is (= "phel" (.-channel (php/aget (.getRecords h) 0))))))
+
 ;; ---------------------------------------------------------------------------
 ;; Full level-mapping coverage: phel keyword -> Monolog int.
 ;; ---------------------------------------------------------------------------

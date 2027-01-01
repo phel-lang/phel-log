@@ -71,7 +71,7 @@
   (merge {:name      :monolog
           :formatter :line  ; Monolog has its own formatting, but we still keep one for fall-through write!s
           :write!    (fn [event _line]
-                       (let [channel (get opts :channel "phel")
+                       (let [channel (or (get opts :channel) "phel")
                              record  (event->log-record event channel)]
                          (.handle (get opts :handler) record)))}
          opts))
