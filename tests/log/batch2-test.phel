@@ -170,6 +170,12 @@
 ;; epoch second, resets on second rollover.
 ;; ---------------------------------------------------------------------------
 
+(deftest test-rate-limiter-takes-a-nil-key-fn-as-the-default
+  (let [proc  (log/rate-limiter 1 {:key-fn nil})
+        event {:level :info :ns "n" :time-ms 0 :message "x" :data {} :error nil}]
+    (is (= event (proc event)))
+    (is (nil? (proc event)))))
+
 (deftest test-rate-limiter-allows-up-to-max
   (let [proc (log/rate-limiter 2)
         ev   {:level :info :ns "n" :time-ms 1000 :message "" :data {} :error nil}]

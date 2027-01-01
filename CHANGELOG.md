@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Require phel-lang ^1.1.
+
+### Fixed
+
+- An option that is `nil`, such as `{:channel nil}` or `{:formatter nil}`, takes its default with Phel 1.1, too.
+
 ## [0.3.0] - 2026-12-22
 
 ### Changed

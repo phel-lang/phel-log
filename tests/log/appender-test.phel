@@ -33,3 +33,15 @@
                (log/write-event! {:name :bad}
                                  {:level :info :ns "n" :time-ms 0
                                   :message "x" :data {} :error nil}))))
+
+(deftest test-nil-options-take-their-defaults
+  (let [event {:level :info :ns "n" :time-ms 0 :message "hi" :data {} :error nil}
+        dir   (str (php/sys_get_temp_dir) "/phel-log-nil-" (php/getmypid))
+        path  (str dir "/x.log")
+        lines (atom [])]
+    (log/write-event! {:formatter nil :write! (fn [_ line] (swap! lines conj line))} event)
+    (is (= 1 (count (deref lines))) "a nil :formatter is :line")
+    (log/write-event! (log/rotating-file-appender {:path-template path :ensure-dir? nil}) event)
+    (is (php/file_exists path) "a nil :ensure-dir? creates the directory")
+    (php/unlink path)
+    (php/rmdir dir)))

@@ -61,7 +61,7 @@
    (when (php/< max-per-second 1)
      (throw (new \InvalidArgumentException
                  ":max-per-second must be >= 1")))
-   (let [key-fn (get opts :key-fn (fn [ev] (get ev :ns)))
+   (let [key-fn (or (get opts :key-fn) (fn [ev] (get ev :ns)))
          state  (atom {})]
      (fn [event]
        (let [k       (key-fn event)

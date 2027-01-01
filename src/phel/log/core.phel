@@ -103,7 +103,7 @@
     (when (and (level>= level (get cfg :min-level))
                (passes-filter? ns-str cfg)
                (any-accepts? appenders level))
-      (let [base   (get cfg :base-data {})
+      (let [base   (or (get cfg :base-data) {})
             ctx    *log-context*
             merged (merge base ctx (normalise-data data))
             event  (make-event level ns-str message merged)
